@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Schedule Calculator</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◇</div>
+      <div>
+        <h1>Prescription Management System</h1>
+        <p>Prescription Schedule Calculator</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/">Home</a>
+      <a class="active" href="/">Calculator</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="step active-step">
+        <span>1</span>
+        <div>
+          <strong>Prescription Details</strong>
+          <p>Tell us about the prescription</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <div>
+          <strong>Calculate Schedule</strong>
+          <p>Review the 14 day schedule</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>How it works</strong>
+        <p>
+          We'll calculate how much medication should be collected each day
+          based on availability and prescription type.
+        </p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <h2>Step 1 of 2: Prescription Details</h2>
+      <p class="subtitle">Please provide the following information to generate the 14-day schedule.</p>
+
+      <form class="form-grid" method="POST" action="/calculate">
+        <div class="card">
+          <h3>1. Availability</h3>
+          <p>Select days the service user is generally available.</p>
+
+          <label><input type="checkbox" name="availableDays" value="Monday" checked> Monday</label>
+          <label><input type="checkbox" name="availableDays" value="Tuesday" checked> Tuesday</label>
+          <label><input type="checkbox" name="availableDays" value="Wednesday"> Wednesday</label>
+          <label><input type="checkbox" name="availableDays" value="Thursday" checked> Thursday</label>
+          <label><input type="checkbox" name="availableDays" value="Friday"> Friday</label>
+          <label><input type="checkbox" name="availableDays" value="Saturday" checked> Saturday</label>
+          <label><input type="checkbox" name="availableDays" value="Sunday" checked> Sunday</label>
+        </div>
+
+        <div class="card">
+          <h3>2. Prescription Type</h3>
+          <p>Select the type of prescription.</p>
+
+          <label><input type="radio" name="prescriptionType" value="stabilisation" checked> Stabilisation</label>
+          <label><input type="radio" name="prescriptionType" value="increasing"> Increasing</label>
+          <label><input type="radio" name="prescriptionType" value="reducing"> Reducing</label>
+        </div>
+
+        <div class="card">
+          <h3>3. Dosage</h3>
+
+          <label>
+            Daily / Initial Dose (ml)
+            <input type="number" name="initialDose" min="0" max="60" value="25" required>
+          </label>
+
+          <label>
+            Increase / Decrease By (ml)
+            <input type="number" name="changeAmount" min="0" max="60" value="5">
+          </label>
+
+          <label>
+            Every how many days?
+            <input type="number" name="changeEvery" min="1" value="3">
+          </label>
+        </div>
+
+        <div class="card summary">
+          <h3>Prescription Summary</h3>
+          <p>Unavailable days and bank holidays will be set to 0 ml and moved to the previous available day.</p>
+
+          <button type="submit">Next: Calculate Schedule</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
