@@ -6,6 +6,7 @@
   <title>Prescription Schedule Calculator</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
+
 <body>
   <header class="topbar">
     <div class="brand">
@@ -80,30 +81,102 @@
         <div class="card">
           <h3>3. Dosage</h3>
 
-          <label>
-            Daily / Initial Dose (ml)
-            <input type="number" name="initialDose" min="0" max="60" value="25" required>
-          </label>
+        <div id="stabilisationFields">
+           <label>
+             Dosage (0-60ml)
+            <input type="number" name="stabilisationDose" min="0" max="60" value="25">
+        </label>
+       </div>
 
+        <div id="titrationFields" class="hidden">
           <label>
-            Increase / Decrease By (ml)
-            <input type="number" name="changeAmount" min="0" max="60" value="5">
-          </label>
+          Initial Daily Dose (0-60ml)
+          <input type="number" name="initialDose" min="0" max="60" value="25">
+       </label>
 
-          <label>
-            Every how many days?
-            <input type="number" name="changeEvery" min="1" value="3">
-          </label>
-        </div>
+       <label>
+        <span id="changeAmountLabel">Increase / Decrease By (ml)</span>
+        <input type="number" name="changeAmount" min="0" max="60" value="5">
+      </label>
 
+       <label>
+        Every how many days?
+       <input type="number" name="changeEvery" min="1" value="3">
+       </label>
+  </div>
+</div>
+        
         <div class="card summary">
           <h3>Prescription Summary</h3>
           <p>Unavailable days and bank holidays will be set to 0 ml and moved to the previous available day.</p>
-
+           <p id="availabilityError" class="error-message"></p>
           <button type="submit">Next: Calculate Schedule</button>
         </div>
       </form>
     </section>
   </main>
+
+  <script>
+  // Stage 1 UI Logic, Controls the dosage fields displayed based on the selected prescription type.
+  
+    const prescriptionRadios = document.querySelectorAll("input[name='prescriptionType']");
+    const stabilisationFields = document.getElementById("stabilisationFields");
+    const titrationFields = document.getElementById("titrationFields");
+    const changeAmountLabel = document.getElementById("changeAmountLabel");
+
+    const form = document.querySelector("form");
+    const availabilityError = document.getElementById("availabilityError");
+    
+
+    // Update the form whenever the prescription type changes.
+    function updateDosageFields() {
+    // Read the selected prescription type.
+    const selectedType = document.querySelector("input[name='prescriptionType']:checked").value;
+
+    // Stabilisation prescriptions require only one dosage field.
+    // Increasing and reducing prescriptions require titration details.
+    // Update the label so it matches the selected prescription type.
+    if (selectedType === "stabilisation") {
+    stabilisationFields.classList.remove("hidden");
+    titrationFields.classList.add("hidden");
+    changeAmountLabel.textContent = "Increase / Decrease By (ml)";
+    } else {
+    stabilisationFields.classList.add("hidden");
+    titrationFields.classList.remove("hidden");
+    
+    if (selectedType === "increasing") {
+      changeAmountLabel.textContent = "Increase By (ml)";
+    }
+
+    if (selectedType === "reducing") {
+      changeAmountLabel.textContent = "Decrease By (ml)";
+    }
+   }
+  }
+  
+  // Listen for changes to the prescription type.
+  prescriptionRadios.forEach(radio => radio.addEventListener("change", updateDosageFields));
+  
+  // Set the correct fields when the page first loads.
+  updateDosageFields();
+
+  // Validate the form before it is submitted.
+  form.addEventListener("submit", function (event) {
+    // Count the number of selected availability days.
+    const checkedDays =
+        document.querySelectorAll("input[name='availableDays']:checked");
+
+    // Display an error message and stop the form submission.
+    if (checkedDays.length === 0) {
+        event.preventDefault();
+        availabilityError.textContent = "Please select at least one available day.";
+        return;
+    }
+
+    // Clear any previous validation message.
+    availabilityError.textContent = "";
+
+});
+</script>
 </body>
 </html>

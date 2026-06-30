@@ -186,3 +186,15 @@ button {
 button:hover {
   background: #6b0063;
 }
+
+.hidden {
+  display: none;
+}
+
+.error-message {
+    color: #dc2626 !important;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
