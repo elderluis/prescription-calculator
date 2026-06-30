@@ -198,3 +198,34 @@ button:hover {
     margin-top: 12px;
     margin-bottom: 12px;
 }
+
+.result-card {
+  min-height: auto;
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.schedule-table th {
+  background: #fff5fb;
+  color: #8a007e;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #8a007e;
+  font-weight: bold;
+  text-decoration: none;
+}

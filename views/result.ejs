@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Schedule Result</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◇</div>
+      <div>
+        <h1>Prescription Schedule Calculator</h1>
+        <p>14-day collection schedule</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/">Home</a>
+      <a class="active" href="/">Calculator</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="step">
+        <span>1</span>
+        <div>
+          <strong>Prescription Details</strong>
+          <p>Information collected</p>
+        </div>
+      </div>
+
+      <div class="step active-step">
+        <span>2</span>
+        <div>
+          <strong>Calculate Schedule</strong>
+          <p>14-day result</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Prescription Type</strong>
+        <p><%= prescriptionType %></p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <h2>Step 2 of 2: 14-Day Prescription Schedule</h2>
+      <p class="subtitle">
+        This table shows the planned daily dose and the actual collection amount.
+      </p>
+
+      <div class="card result-card">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Date</th>
+              <th>Weekday</th>
+              <th>Planned Dose</th>
+              <th>Collection Dose</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% schedule.forEach((item) => { %>
+              <tr>
+                <td><%= item.dayNumber %></td>
+                <td><%= item.date %></td>
+                <td><%= item.dayName %></td>
+                <td><%= item.plannedDose %> ml</td>
+                <td><strong><%= item.collectionDose %> ml</strong></td>
+                <td><%= item.note %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <a class="back-link" href="/">Calculate another prescription</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
